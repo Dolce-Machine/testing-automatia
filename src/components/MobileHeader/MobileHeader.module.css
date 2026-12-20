@@ -1,0 +1,61 @@
+.header {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: var(--mobile-header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.9rem;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.burger {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
+}
+
+.burger span:nth-child(1) {
+  top: 32%;
+}
+.burger span:nth-child(2) {
+  top: calc(50% - 1px);
+}
+.burger span:nth-child(3) {
+  top: calc(68% - 2px);
+}
+
+.burgerOpen span:nth-child(1) {
+  top: calc(50% - 1px);
+  transform: rotate(45deg);
+}
+.burgerOpen span:nth-child(2) {
+  opacity: 0;
+}
+.burgerOpen span:nth-child(3) {
+  top: calc(50% - 1px);
+  transform: rotate(-45deg);
+}

@@ -1,0 +1,153 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 1.2rem 1rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 0.8rem 2rem;
+  scrollbar-width: thin;
+}
+
+.chapters,
+.sections {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chapter {
+  margin-bottom: 0.15rem;
+}
+
+.chapterRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.chapterLink {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: 650;
+  font-size: 0.97rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.chapterLink:hover {
+  background: var(--surface-2);
+}
+
+.currentChapter > .chapterRow > .chapterLink {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.emoji {
+  width: 1.4rem;
+  text-align: center;
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.15s ease;
+}
+
+.chevron:hover {
+  background: var(--surface-2);
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.sections {
+  margin: 0.2rem 0 0.6rem 1.35rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--border);
+}
+
+.sections li {
+  margin: 0;
+}
+
+.sectionLink {
+  display: block;
+  margin-left: calc(-0.65rem - 2px); /* superpose la bordure active sur le rail gris */
+  padding: 0.3rem 0.7rem 0.3rem 0.9rem;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.sectionLink:hover {
+  color: var(--text);
+}
+
+.sectionLink[aria-current='location'] {
+  color: var(--accent-text);
+  font-weight: 650;
+  border-left-color: var(--accent);
+}
+
+.chapterLink[aria-current='location'] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    width: min(86vw, 330px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.28s ease, visibility 0s linear 0.28s;
+    box-shadow: var(--shadow);
+  }
+
+  .open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.28s ease, visibility 0s;
+  }
+
+  /* Sur mobile, le header du haut affiche déjà le logo et le thème */
+  .top {
+    display: none;
+  }
+
+  .nav {
+    padding-top: calc(var(--mobile-header-h) + 0.9rem);
+  }
+}

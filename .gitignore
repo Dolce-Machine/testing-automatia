@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+
+# Réglages locaux de Claude Code (barre de statut personnelle)
+.claude/

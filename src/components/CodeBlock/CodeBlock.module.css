@@ -1,0 +1,71 @@
+.block {
+  margin: 1.1rem 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.95rem;
+  background: var(--code-header);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.lang {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy {
+  margin-left: auto;
+  flex: none;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.copy:hover {
+  border-color: var(--accent);
+}
+
+.copied {
+  border-color: var(--tip);
+  color: var(--tip);
+}
+
+.block pre {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

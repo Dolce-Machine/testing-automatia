@@ -1,0 +1,179 @@
+/* =========================================================
+   Testing Automatia — styles globaux
+   Thèmes : variables CSS sur [data-theme] (posé sur <html>)
+   Accent : chaque chapitre redéfinit --accent (couleur du framework)
+   ========================================================= */
+
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, 'Liberation Mono', monospace;
+
+  --sidebar-w: 300px;
+  --mobile-header-h: 60px;
+  --content-w: 52rem;
+  --text-w: 72ch;
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  --brand-1: #7c3aed;
+  --brand-2: #ec4899;
+  --brand-3: #f59e0b;
+  --brand-gradient: linear-gradient(120deg, var(--brand-1), var(--brand-2) 60%, var(--brand-3));
+
+  --accent: var(--brand-1);
+}
+
+/* Variantes dérivées de l'accent. Une custom property qui contient var() est calculée
+   là où elle est déclarée : on la redéclare donc sur chaque élément qui change --accent
+   (via style="--accent: …"), sinon les enfants hériteraient de la valeur de :root. */
+:root,
+[style*='--accent'] {
+  /* lisible pour du texte : l'accent mélangé avec la couleur du texte du thème */
+  --accent-text: color-mix(in srgb, var(--accent) 70%, var(--text));
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+[data-theme='dark'] [style*='--accent'] {
+  --accent-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f6fb;
+  --surface: #ffffff;
+  --surface-2: #f0eef8;
+  --text: #1c1a2e;
+  --muted: #5b5873;
+  --border: #e3e0ef;
+  --inline-code-bg: #eeebf7;
+  --code-bg: #fbfbfd;
+  --code-header: #f1eff8;
+  --shadow: 0 1px 2px rgb(28 26 46 / 0.05), 0 10px 30px rgb(28 26 46 / 0.06);
+
+  --tip: #0f9f6e;
+  --warning: #d97706;
+  --remember: #7c3aed;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f0e17;
+  --surface: #17152a;
+  --surface-2: #201d35;
+  --text: #ecebf6;
+  --muted: #a7a4bf;
+  --border: #2d2a45;
+  --inline-code-bg: #262341;
+  --code-bg: #14131f;
+  --code-header: #1c1a2c;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px rgb(0 0 0 / 0.25);
+
+  --tip: #34d399;
+  --warning: #fbbf24;
+  --remember: #a78bfa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: var(--text-w);
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Code en ligne */
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  padding: 0.12em 0.38em;
+  border-radius: 6px;
+  word-break: break-word;
+}
+
+strong {
+  font-weight: 700;
+}
+
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+  max-width: var(--text-w);
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+li::marker {
+  color: var(--accent-text);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

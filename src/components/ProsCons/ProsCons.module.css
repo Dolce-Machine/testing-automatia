@@ -1,0 +1,36 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.col {
+  padding: 1.1rem 1.2rem 0.4rem;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--c);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pros {
+  --c: var(--tip);
+}
+
+.cons {
+  --c: #e11d48;
+}
+
+.title {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+}
+
+.col ul {
+  padding-left: 1.1rem;
+  font-size: 0.97rem;
+}
+
+.col li::marker {
+  color: var(--c);
+}

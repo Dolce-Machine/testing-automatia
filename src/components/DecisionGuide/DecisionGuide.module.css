@@ -1,0 +1,160 @@
+.guide {
+  margin: 1.2rem 0 1.8rem;
+}
+
+.path {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+}
+
+.path li {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.q {
+  color: var(--muted);
+}
+
+.a {
+  margin-left: 0.4rem;
+  font-weight: 700;
+}
+
+.card {
+  padding: 1.4rem 1.4rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.result {
+  border-top: 6px solid var(--accent);
+}
+
+.step {
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.question {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.option {
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.93rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.option:hover {
+  border-color: var(--brand-1);
+  transform: translateY(-2px);
+}
+
+.resultTitle {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 850;
+  color: var(--accent-text);
+}
+
+.cta {
+  display: inline-block;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.restart {
+  margin-top: 0.9rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.restart:hover {
+  border-color: var(--brand-1);
+}
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+  max-width: none;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.1rem 1.2rem 0.9rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.profileTitle {
+  margin: 0 0 0.4rem;
+  font-weight: 800;
+}
+
+.profileText {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.badge {
+  margin: auto 0 0;
+  align-self: flex-start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
