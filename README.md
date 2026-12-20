@@ -2,6 +2,8 @@
 
 Site de documentation, en français, pour comprendre et comparer les principaux frameworks d'automatisation de tests : **Selenium**, **Robot Framework**, **Playwright** et **Cypress**.
 
+👉 **Voir le site : [dolce-machine.github.io/testing-automatia](https://dolce-machine.github.io/testing-automatia/)**
+
 Le site est entièrement statique (React 18 + Vite) et tient sur une seule page. Il propose un sommaire avec scroll spy, un menu burger sur mobile, le mode clair/sombre, un bouton « copier » sur chaque bloc de code et un guide de décision interactif.
 
 ## Démarrer
